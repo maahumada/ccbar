@@ -17,8 +17,10 @@ icon that [Haiku](https://claude.com/claude-code) picks for the session.
 > **waybar** (Hyprland/Sway). The core is bar-agnostic — see
 > [the cache contract](docs/cache-contract.md) to wire your own.
 
-<!-- TODO: demo.gif — 3 agents across workspaces, badges flipping state <-> topic icon -->
-![demo](docs/media/demo.gif)
+<!-- demo.gif goes here once recorded: 3 agents across workspaces, badges
+     flipping between state and the Haiku-picked topic icon, usage bar filling.
+     <p align="center"><img src="docs/media/demo.gif" alt="ccbar demo" width="640"></p> -->
+
 
 ## How it works
 
