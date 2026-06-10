@@ -1,0 +1,104 @@
+# ccbar
+
+**See your parallel [Claude Code](https://claude.com/claude-code) agents — their
+state and your rate-limit usage — right in your status bar.**
+
+Run several Claude Code sessions across your workspaces and ccbar gives you, at a
+glance: who's working, who's done, who's **blocked waiting on you**, plus how
+much of your 5-hour rate limit you've burned. Each badge can also show a topic
+icon that [Haiku](https://claude.com/claude-code) picks for the session.
+
+> ⚠️ **Pre-release (v0.x).** Works today on **polybar + i3**. A **waybar**
+> renderer (Hyprland/Sway) is in progress. The core is bar-agnostic — see
+> [the cache contract](docs/cache-contract.md) to wire your own.
+
+<!-- TODO: demo.gif — 3 agents across workspaces, badges flipping state <-> topic icon -->
+![demo](docs/media/demo.gif)
+
+## How it works
+
+ccbar splits cleanly into **producers** and **consumers**, coupled only by a
+small on-disk contract:
+
+```
+Claude Code hooks ─► core/ (producers) ─► ~/.cache/ccbar/ ─► renderers/ (your bar)
+                                          (the contract)      └─ workspace resolver
+                                                                 (i3 / sway / hyprland)
+```
+
+- **`core/`** — tiny scripts wired to Claude Code hooks + statusLine. They write
+  agent state, an optional topic glyph, and your rate-limit snapshot to
+  `~/.cache/ccbar/`. Nothing bar-specific.
+- **`renderers/`** — read that cache and draw a badge strip for your bar.
+- **`lib/workspace-resolver/`** — the only WM-specific part: maps a session's
+  terminal to its workspace (i3, Sway, Hyprland).
+
+Anything that respects [`docs/cache-contract.md`](docs/cache-contract.md) can
+render ccbar — in any language, for any bar.
+
+## States
+
+| Glyph | State   | When                                                        |
+|-------|---------|-------------------------------------------------------------|
+| ◐     | working | between a prompt/tool-use and the next stop                 |
+| ●     | done    | finished, waiting for your next prompt                      |
+| ○     | idle    | done for a while (decays after ~10 min)                     |
+| ▲     | blocked | waiting on a permission/elicitation prompt — **never hidden** |
+
+## Quick start
+
+Requires `bash`, `jq`, a [Nerd Font](https://www.nerdfonts.com/) for the glyphs,
+Claude Code, and one of: i3 (`i3-msg` + `xprop`), Sway (`swaymsg`), or Hyprland
+(`hyprctl`).
+
+```bash
+git clone https://github.com/<you>/ccbar ~/.local/share/ccbar
+cd ~/.local/share/ccbar
+./install.sh --merge          # wires the hooks/statusLine into ~/.claude/settings.json (backs up)
+```
+
+Then add a module to your bar. **polybar:**
+
+```ini
+[module/claude_usage]
+type = custom/script
+exec = ~/.local/share/ccbar/renderers/polybar/usage.sh
+interval = 5
+
+[module/claude_agents]
+type = custom/script
+exec = ~/.local/share/ccbar/renderers/polybar/agents.sh
+interval = 2
+```
+
+Add `claude_usage` / `claude_agents` to a bar's `modules-*`, restart polybar,
+and open `claude` in a couple of workspaces.
+
+## Privacy & cost
+
+The **topic-icon** feature (`core/icon.sh`) is **opt-in**. When enabled it makes
+one small Haiku call per session that sends the repo name, a README excerpt, and
+your first prompt to the model, and spends **your own** Claude tokens. The state
+and rate-limit features do **not** call any model and send nothing anywhere.
+
+Turn icons off any time with `CCBAR_DISABLE_ICONS=1`, or just don't wire the
+`icon.sh` hook. Edit the topic taxonomy directly in `core/icon.sh`.
+
+## Configuration
+
+| Variable             | Default                              | Purpose                                   |
+|----------------------|--------------------------------------|-------------------------------------------|
+| `CCBAR_CACHE`        | `${XDG_CACHE_HOME:-~/.cache}/ccbar`  | Cache location (shared by all components). |
+| `CCBAR_TERMINALS`    | `alacritty:kitty:wezterm-gui:foot:…` | Terminal comm names to detect.             |
+| `CCBAR_WM`           | autodetected                         | Force resolver: `i3` \| `sway` \| `hyprland`. |
+| `CCBAR_DISABLE_ICONS`| `0`                                  | `1` disables the Haiku topic-icon call.    |
+
+## Contributing
+
+New renderers (waybar, tmux, i3blocks…) and resolvers are very welcome — they
+only need to honor the [cache contract](docs/cache-contract.md). See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)

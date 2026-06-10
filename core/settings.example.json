@@ -1,0 +1,46 @@
+{
+  "_comment": "ccbar wiring for Claude Code. Merge the `hooks` and `statusLine` keys into your ~/.claude/settings.json. Replace CCBAR_DIR with the absolute path to your ccbar checkout (install.sh does this for you and writes a ready-to-merge dist/claude-settings.json). The UserPromptSubmit `icon.sh` hook is OPTIONAL and opt-in — it spends your own Claude tokens and sends a README excerpt + first prompt to Haiku; remove that one entry to keep state-only badges.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "CCBAR_DIR/core/state.sh working", "async": true },
+          { "type": "command", "command": "CCBAR_DIR/core/icon.sh", "async": true }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "CCBAR_DIR/core/state.sh working", "async": true }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "CCBAR_DIR/core/state.sh done", "async": true }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog",
+        "hooks": [
+          { "type": "command", "command": "CCBAR_DIR/core/state.sh blocked", "async": true }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "CCBAR_DIR/core/state.sh end", "async": true }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "CCBAR_DIR/core/usage-tap.sh"
+  }
+}
