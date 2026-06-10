@@ -1,0 +1,20 @@
+// ccbar — waybar module snippets. Merge these into your ~/.config/waybar/config
+// (or config.jsonc) and add "custom/claude_usage" / "custom/claude_agents" to a
+// modules-left / modules-center / modules-right array.
+//
+// Adjust the exec paths to wherever you cloned ccbar.
+{
+  "custom/claude_usage": {
+    "exec": "~/.local/share/ccbar/renderers/waybar/usage.sh",
+    "return-type": "json",
+    "interval": 5,
+    "tooltip": true
+  },
+
+  "custom/claude_agents": {
+    "exec": "~/.local/share/ccbar/renderers/waybar/agents.sh",
+    "return-type": "json",
+    "interval": 2,
+    "tooltip": true
+  }
+}

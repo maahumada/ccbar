@@ -1,0 +1,23 @@
+/* ccbar — waybar styling. Merge into your ~/.config/waybar/style.css.
+ * The modules emit a `class` you can target:
+ *   claude_agents -> the highest-priority state present (working/done/idle/blocked)
+ *   claude_usage  -> low | mid | high  (5h rate-limit buckets)
+ * Tweak the colors to your theme. For the topic icons to render, the module
+ * needs a Nerd Font in its font stack. */
+
+#custom-claude_agents,
+#custom-claude_usage {
+    padding: 0 8px;
+    font-family: "Iosevka Nerd Font", "Symbols Nerd Font", monospace;
+}
+
+/* Agent states */
+#custom-claude_agents.working { color: #8be9fd; }
+#custom-claude_agents.done    { color: #50fa7b; }
+#custom-claude_agents.idle    { color: #6272a4; }
+#custom-claude_agents.blocked { color: #ff5555; }
+
+/* Rate-limit buckets */
+#custom-claude_usage.low  { color: #50fa7b; }
+#custom-claude_usage.mid  { color: #f1fa8c; }
+#custom-claude_usage.high { color: #ff5555; }

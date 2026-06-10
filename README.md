@@ -8,8 +8,8 @@ glance: who's working, who's done, who's **blocked waiting on you**, plus how
 much of your 5-hour rate limit you've burned. Each badge can also show a topic
 icon that [Haiku](https://claude.com/claude-code) picks for the session.
 
-> ⚠️ **Pre-release (v0.x).** Works today on **polybar + i3**. A **waybar**
-> renderer (Hyprland/Sway) is in progress. The core is bar-agnostic — see
+> ⚠️ **Pre-release (v0.x).** Ships renderers for **polybar** (i3/X11) and
+> **waybar** (Hyprland/Sway). The core is bar-agnostic — see
 > [the cache contract](docs/cache-contract.md) to wire your own.
 
 <!-- TODO: demo.gif — 3 agents across workspaces, badges flipping state <-> topic icon -->
@@ -73,6 +73,19 @@ interval = 2
 
 Add `claude_usage` / `claude_agents` to a bar's `modules-*`, restart polybar,
 and open `claude` in a couple of workspaces.
+
+**waybar** (Hyprland/Sway) — merge the snippets from
+[`renderers/waybar/config.jsonc`](renderers/waybar/config.jsonc) and
+[`style.css`](renderers/waybar/style.css), then add the modules to a
+`modules-*` array:
+
+```jsonc
+"custom/claude_usage":  { "exec": "~/.local/share/ccbar/renderers/waybar/usage.sh",  "return-type": "json", "interval": 5 },
+"custom/claude_agents": { "exec": "~/.local/share/ccbar/renderers/waybar/agents.sh", "return-type": "json", "interval": 2 }
+```
+
+Each module exposes a `class` (agent: the top state; usage: `low`/`mid`/`high`)
+you can color in CSS — see the example stylesheet.
 
 ## Privacy & cost
 
