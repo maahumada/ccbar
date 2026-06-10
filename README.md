@@ -1,5 +1,10 @@
 # ccbar
 
+[![CI](https://github.com/maahumada/ccbar/actions/workflows/ci.yml/badge.svg)](https://github.com/maahumada/ccbar/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Bars: polybar · waybar](https://img.shields.io/badge/bars-polybar%20%C2%B7%20waybar-informational)
+![WMs: i3 · sway · hyprland](https://img.shields.io/badge/wm-i3%20%C2%B7%20sway%20%C2%B7%20hyprland-informational)
+
 **See your parallel [Claude Code](https://claude.com/claude-code) agents — their
 state and your rate-limit usage — right in your status bar.**
 
@@ -52,7 +57,7 @@ Claude Code, and one of: i3 (`i3-msg` + `xprop`), Sway (`swaymsg`), or Hyprland
 (`hyprctl`).
 
 ```bash
-git clone https://github.com/<you>/ccbar ~/.local/share/ccbar
+git clone https://github.com/maahumada/ccbar ~/.local/share/ccbar
 cd ~/.local/share/ccbar
 ./install.sh --merge          # wires the hooks/statusLine into ~/.claude/settings.json (backs up)
 ```

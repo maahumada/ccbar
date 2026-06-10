@@ -103,9 +103,9 @@ declare -A GLYPH=(
 )
 
 # Context: repo name (git root if any), README excerpt, first prompt.
-repo=""
 root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null)
-[ -n "$root" ] && repo=$(basename "$root") || { root="$cwd"; repo=$(basename "$cwd"); }
+[ -n "$root" ] || root="$cwd"
+repo=$(basename "$root")
 
 readme=""
 for f in "$root/README.md" "$root/README.rst" "$root/README"; do

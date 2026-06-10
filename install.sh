@@ -22,8 +22,11 @@ if   command -v hyprctl >/dev/null 2>&1; then wm="Hyprland"
 elif command -v swaymsg >/dev/null 2>&1; then wm="Sway"
 elif command -v i3-msg  >/dev/null 2>&1; then wm="i3"
 else wm=""; fi
-[ -n "$wm" ] && say "Detected window manager: $wm" \
-             || warn "No supported WM CLI found (i3-msg/swaymsg/hyprctl). Agent badges need one."
+if [ -n "$wm" ]; then
+    say "Detected window manager: $wm"
+else
+    warn "No supported WM CLI found (i3-msg/swaymsg/hyprctl). Agent badges need one."
+fi
 
 if command -v i3-msg >/dev/null 2>&1 && ! command -v xprop >/dev/null 2>&1; then
     warn "i3 detected but xprop is missing (apt install x11-utils) — the i3 resolver needs it."
