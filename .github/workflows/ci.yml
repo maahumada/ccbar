@@ -21,6 +21,7 @@ jobs:
             lib/workspace-resolver/*.sh \
             renderers/polybar/*.sh \
             renderers/waybar/*.sh \
+            tools/*.sh \
             install.sh
 
   bats:
